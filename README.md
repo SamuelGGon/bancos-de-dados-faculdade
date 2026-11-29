@@ -52,9 +52,3 @@ Para reproduzir o banco de dados localmente no **MySQL Workbench** ou **MySQL Se
 | `6` | `tupam A3_5_3.sql` | Segurança (**DCL**) | Cria os perfis `admin_defesa_civil`, `analista_cemaden` e `consulta_publica` aplicando o princípio do menor privilégio. |
 
 ---
-
-## Governança, Segurança e Recuperação
-
-* **Controle de Acesso (DCL):** Segmentação entre administração plena (`ALL PRIVILEGES`), operação técnica sem exclusão/alteração estrutural (`SELECT, INSERT, UPDATE`) e consulta pública restrita exclusivamente às 3 `VIEW`s analíticas.
-* **Backup e Recuperação:** Rotina de backup lógico diário via `mysqldump --single-transaction mydb` combinada com *binary logs* do MySQL para recuperação pontual (*Point-in-Time Recovery*) e controle transacional explícito (`TCL`).
-* **Monitoramento:** Validação preventiva na entrada de dados via `TRIGGER` e auditoria de permissões via `SHOW GRANTS`.
